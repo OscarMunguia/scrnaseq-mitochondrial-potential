@@ -1,0 +1,31 @@
+# Default: 4-sample kidney subset (fast dev). See config_full.yaml for all 30 libraries.
+metadata: ../metadata.csv
+raw_dir: ../data/raw
+results_dir: results
+figures_dir: results/figures
+
+sample_ids:
+  - 8418-ML-1
+  - 8418-ML-2
+  - 8418-ML-3
+  - 8418-ML-4
+
+qc:
+  min_genes: 200
+  max_genes: 6000
+  max_pct_mt: 25
+
+integration:
+  n_neighbors: 15
+  n_pcs: 30
+  leiden_resolution: 0.5
+  harmony_key: sample_id
+
+# Stratified TMRE DE (Wilcoxon high vs low)
+de_strata:
+  - name: kidney_pre
+    cancer_type: Kidney
+    timepoint: Pre-treatment
+  - name: kidney_post
+    cancer_type: Kidney
+    timepoint: Post-treatment

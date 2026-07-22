@@ -1,0 +1,84 @@
+configfile: "config/config.yaml"
+
+from pathlib import Path
+
+PYTHON = str((Path(workflow.basedir) / ".." / ".venv" / "Scripts" / "python.exe").resolve())
+
+RESULTS = config["results_dir"]
+FIGURES = config["figures_dir"]
+SAMPLE_IDS = "all" if config["sample_ids"] == "all" else ",".join(config["sample_ids"])
+
+rule all:
+    input:
+        f"{RESULTS}/adata_integrated_harmony.h5ad",
+        f"{FIGURES}/umap_harmony.png",
+        expand(f"{RESULTS}/de/{{stratum}}.csv", stratum=[s["name"] for s in config["de_strata"]]),
+
+
+rule load_qc:
+    output:
+        h5ad=f"{RESULTS}/adata_qc.h5ad",
+    params:
+        metadata=config["metadata"],
+        raw_dir=config["raw_dir"],
+        sample_ids=SAMPLE_IDS,
+        min_genes=config["qc"]["min_genes"],
+        max_genes=config["qc"]["max_genes"],
+        max_pct_mt=config["qc"]["max_pct_mt"],
+    shell:
+        """
+        "{PYTHON}" scripts/load_qc.py \
+            --metadata {params.metadata} \
+            --raw-dir {params.raw_dir} \
+            --sample-ids {params.sample_ids} \
+            --min-genes {params.min_genes} \
+            --max-genes {params.max_genes} \
+            --max-pct-mt {params.max_pct_mt} \
+            --output {output.h5ad}
+        """
+
+
+rule integrate_harmony:
+    input:
+        h5ad=f"{RESULTS}/adata_qc.h5ad",
+    output:
+        h5ad=f"{RESULTS}/adata_integrated_harmony.h5ad",
+        umap=f"{FIGURES}/umap_harmony.png",
+    params:
+        harmony_key=config["integration"]["harmony_key"],
+        n_neighbors=config["integration"]["n_neighbors"],
+        n_pcs=config["integration"]["n_pcs"],
+        leiden_resolution=config["integration"]["leiden_resolution"],
+    shell:
+        """
+        "{PYTHON}" scripts/integrate_harmony.py \
+            --input {input.h5ad} \
+            --output-h5ad {output.h5ad} \
+            --output-umap {output.umap} \
+            --harmony-key {params.harmony_key} \
+            --n-neighbors {params.n_neighbors} \
+            --n-pcs {params.n_pcs} \
+            --leiden-resolution {params.leiden_resolution}
+        """
+
+
+rule stratified_de:
+    input:
+        h5ad=f"{RESULTS}/adata_integrated_harmony.h5ad",
+    output:
+        csv=f"{RESULTS}/de/{{stratum}}.csv",
+    params:
+        cancer=lambda wildcards: next(
+            s["cancer_type"] for s in config["de_strata"] if s["name"] == wildcards.stratum
+        ),
+        timepoint=lambda wildcards: next(
+            s["timepoint"] for s in config["de_strata"] if s["name"] == wildcards.stratum
+        ),
+    shell:
+        """
+        "{PYTHON}" scripts/stratified_de.py \
+            --input {input.h5ad} \
+            --output {output.csv} \
+            --cancer-type {params.cancer} \
+            --timepoint {params.timepoint}
+        """

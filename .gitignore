@@ -1,5 +1,7 @@
 data/raw/
 data/processed/
+workflow/results/
+workflow/.snakemake/
 *.h5ad
 .ipynb_checkpoints/
 __pycache__/

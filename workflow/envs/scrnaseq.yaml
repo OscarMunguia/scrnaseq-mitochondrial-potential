@@ -1,0 +1,16 @@
+name: scrnaseq-snakemake
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - scanpy=1.12.1
+  - anndata=0.12.16
+  - pandas=2.3.3
+  - numpy=2.4.1
+  - scipy>=1.11
+  - matplotlib>=3.8
+  - seaborn>=0.13
+  - pip
+  - pip:
+      - harmonypy==0.0.9

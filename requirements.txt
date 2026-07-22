@@ -6,3 +6,5 @@ scanpy==1.12.1
 anndata==0.12.16
 scipy>=1.11
 harmonypy==0.0.9
+leidenalg>=0.10
+snakemake>=9.0

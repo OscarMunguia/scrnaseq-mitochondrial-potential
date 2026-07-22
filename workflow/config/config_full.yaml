@@ -1,0 +1,32 @@
+# Full cohort: all 30 libraries (slow; needs ~8+ GB free disk for checkpoints).
+metadata: ../metadata.csv
+raw_dir: ../data/raw
+results_dir: results
+figures_dir: results/figures
+
+sample_ids: all
+
+qc:
+  min_genes: 200
+  max_genes: 6000
+  max_pct_mt: 25
+
+integration:
+  n_neighbors: 15
+  n_pcs: 30
+  leiden_resolution: 0.5
+  harmony_key: sample_id
+
+de_strata:
+  - name: kidney_pre
+    cancer_type: Kidney
+    timepoint: Pre-treatment
+  - name: kidney_post
+    cancer_type: Kidney
+    timepoint: Post-treatment
+  - name: lung_pre
+    cancer_type: Lung
+    timepoint: Pre-treatment
+  - name: lung_post
+    cancer_type: Lung
+    timepoint: Post-treatment
