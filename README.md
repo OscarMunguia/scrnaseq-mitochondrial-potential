@@ -18,12 +18,14 @@ Exploratory **single-cell RNA-seq** analysis of PBMC T cells sorted by **TMRE** 
 - TMRE **high** cells show higher expression of **naive/memory T cell** genes (`IL7R`, `SELL`, `CCR7`, `LEF1`, `LTB`) in Wilcoxon tests after excluding ribosomal and mitochondrial genes.
 - Leiden clustering on a paired TMRE high/low subset identifies interpretable T cell states (naive/memory, cytotoxic, activation, and a small non-T cluster).
 - **Kidney 4-sample** block reproduces similar TMRE-high markers (`CD52`, `SELL`, `S100A4`, `ITGB1`, `LEF1`).
+- **Full cohort** (30 libraries, ~121k cells after QC): Harmony batch correction by `sample_id` separates kidney and lung on UMAP; stratified TMRE DE shows more TMRE-high cells in kidney strata and more TMRE-low cells in lung strata (exploratory).
 
 ## Limitations
 
 - Early paired comparisons use **one TMRE-high and one TMRE-low library**; TMRE status is confounded with sample identity.
 - Each kidney library in the 4-sample block has a **unique TMRE x timepoint** label.
-- **Full cohort integration** (30 samples, batch correction, lung analysis) is documented as next steps in the notebook.
+- Two kidney libraries are labeled **Mixed-timepoint** and were excluded from pre/post stratified DE.
+- Full-cohort checkpoints (`.h5ad`) are local only; see notebook for Harmony integration details.
 - This repo is an **independent reanalysis** of public data, not a reproduction of the original publication's full pipeline.
 
 ---
@@ -73,7 +75,8 @@ data/processed/             # AnnData checkpoints (gitignored)
 | Single-library QC, normalization, PCA, UMAP | Done |
 | Paired TMRE low/high (2 samples): clustering and DE | Done (exploratory) |
 | Kidney 4-sample subset: QC, embedding, TMRE DE | Done (exploratory) |
-| Full 30-sample integration + batch correction | Planned |
+| Full 30-sample integration + Harmony batch correction | Done (exploratory) |
+| Stratified TMRE DE (kidney/lung × pre/post) | Done (exploratory) |
 
 ---
 
@@ -88,19 +91,23 @@ data/processed/             # AnnData checkpoints (gitignored)
 | `kidney_tmre_high_vs_low_marker_genes_filtered.csv` | Kidney TMRE DE (ribo/MT excluded) |
 | `kidney_post_vs_pre_marker_genes_filtered.csv` | Kidney post vs pre treatment |
 | `tmre_high_vs_low_marker_genes_filtered.csv` | Paired subset TMRE DE |
+| `kidney_pre_tmre_high_vs_low.csv` | Full cohort: kidney pre-treatment TMRE DE |
+| `kidney_post_tmre_high_vs_low.csv` | Full cohort: kidney post-treatment TMRE DE |
+| `lung_pre_tmre_high_vs_low.csv` | Full cohort: lung pre-treatment TMRE DE |
+| `lung_post_tmre_high_vs_low.csv` | Full cohort: lung post-treatment TMRE DE |
 | `marker_genes_by_cluster_top50.csv` | Top 50 markers per Leiden cluster |
 
 ---
 
 ## Skills demonstrated
 
-Python · pandas · Scanpy · AnnData · QC · normalization · PCA · UMAP · Leiden clustering · differential expression · scientific writing · reproducible workflows
+Python · pandas · Scanpy · AnnData · QC · normalization · PCA · UMAP · Harmony batch correction · Leiden clustering · differential expression · scientific writing · reproducible workflows
 
 ---
 
 ## CV one-liner (copy/paste)
 
-> Independent reanalysis of scRNA-seq data (GSE315510): QC, clustering, and TMRE high vs low differential expression in T cells from cancer patients under immunotherapy (Scanpy/Python). https://github.com/OscarMunguia/scrnaseq-mitochondrial-potential
+> Independent reanalysis of scRNA-seq data (GSE315510): 30-sample Harmony integration, clustering, and stratified TMRE high vs low differential expression in T cells from kidney/lung cancer patients under immunotherapy (Scanpy/Python). https://github.com/OscarMunguia/scrnaseq-mitochondrial-potential
 
 ---
 

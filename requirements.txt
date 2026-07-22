@@ -5,3 +5,4 @@ seaborn>=0.13
 scanpy==1.12.1
 anndata==0.12.16
 scipy>=1.11
+harmonypy==0.0.9
