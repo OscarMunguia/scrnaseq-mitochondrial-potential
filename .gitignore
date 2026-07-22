@@ -1,0 +1,15 @@
+data/raw/
+data/processed/
+*.h5ad
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+venv/
+
+# Large full marker tables (use trimmed exports in figures/)
+figures/marker_genes_by_cluster_pair.csv
+
+# Legacy notebook name
+Analysis-draft.ipynb

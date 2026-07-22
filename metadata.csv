@@ -1,0 +1,31 @@
+geo_accession,sample_id,cancer_type,timepoint,tmre,response,patient
+GSM9429755,8418-ML-1,Kidney,Pre-treatment,low,Progressive/Stable,8418
+GSM9429756,8418-ML-2,Kidney,Pre-treatment,high,Progressive/Stable,8418
+GSM9429757,8418-ML-3,Kidney,Post-treatment,low,Progressive/Stable,8418
+GSM9429758,8418-ML-4,Kidney,Post-treatment,high,Progressive/Stable,8418
+GSM9429759,8418-ML-5,Kidney,Pre-treatment,low,Mixed/Progressive,8418
+GSM9429760,8418-ML-6,Kidney,Pre-treatment,high,Mixed/Progressive,8418
+GSM9429761,8418-ML-7,Kidney,Post-treatment,low,Mixed/Partial,8418
+GSM9429762,8418-ML-8,Kidney,Post-treatment,high,Mixed/Partial,8418
+GSM9429763,8418-ML-9,Kidney,Mixed-timepoint,low,Partial-pre/Progressive-post,8418
+GSM9429764,8418-ML-10,Kidney,Mixed-timepoint,high,Partial-pre/Progressive-post,8418
+GSM9429765,9341-ML-01,Lung,Pre-treatment,high,Partial,Patient 1
+GSM9429766,9341-ML-02,Lung,Pre-treatment,low,Partial,Patient 1
+GSM9429767,9341-ML-03,Lung,Post-treatment,high,Partial,Patient 1
+GSM9429768,9341-ML-04,Lung,Post-treatment,low,Partial,Patient 1
+GSM9429769,9341-ML-05,Lung,Pre-treatment,high,Stable,Patient 1
+GSM9429770,9341-ML-06,Lung,Pre-treatment,low,Stable,Patient 1
+GSM9429771,9341-ML-07,Lung,Post-treatment,high,Stable,Patient 1
+GSM9429772,9341-ML-08,Lung,Post-treatment,low,Stable,Patient 1
+GSM9429773,9341-ML-09,Lung,Pre-treatment,high,Progressive,unknown
+GSM9429774,9341-ML-10,Lung,Pre-treatment,low,Progressive,unknown
+GSM9429775,9341-ML-11,Lung,Post-treatment,high,Progressive,unknown
+GSM9429776,9341-ML-12,Lung,Post-treatment,low,Progressive,unknown
+GSM9429777,9341-ML-13,Lung,Pre-treatment,high,Partial,Patient 2
+GSM9429778,9341-ML-14,Lung,Pre-treatment,low,Partial,Patient 2
+GSM9429779,9341-ML-15,Lung,Post-treatment,high,Partial,Patient 2
+GSM9429780,9341-ML-16,Lung,Post-treatment,low,Partial,Patient 2
+GSM9429781,9341-ML-17,Lung,Pre-treatment,high,Stable,Patient 2
+GSM9429782,9341-ML-18,Lung,Pre-treatment,low,Stable,Patient 2
+GSM9429783,9341-ML-19,Lung,Post-treatment,high,Stable,Patient 2
+GSM9429784,9341-ML-20,Lung,Post-treatment,low,Stable,Patient 2
