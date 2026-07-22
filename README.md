@@ -47,7 +47,12 @@ Optional reproducible kidney pipeline (no notebook UI):
 ```bash
 python scripts/run_kidney_pipeline.py
 ```
+### Snakemake workflow (reproducible)
 
+```bash
+cd workflow
+python -m snakemake -n
+python -m snakemake -j 1 --cores 1
 ---
 
 ## Repository layout
@@ -60,6 +65,7 @@ docs/DOWNLOAD_DATA.md       # How to obtain GSE315510 matrices
 scripts/
   verify_raw_files.py       # Check data/raw completeness
   run_kidney_pipeline.py    # Kidney subset end-to-end script
+  workflow/                   # Snakemake pipeline (workflow/README.md)
 figures/                    # Exported plots and marker-gene tables
 data/raw/                   # 10x files (local only, gitignored)
 data/processed/             # AnnData checkpoints (gitignored)
