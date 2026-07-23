@@ -2,6 +2,9 @@ data/raw/
 data/processed/
 workflow/results/
 workflow/.snakemake/
+workflow/snakemake_full.log
+.vscode/
+ho.png
 *.h5ad
 .ipynb_checkpoints/
 __pycache__/

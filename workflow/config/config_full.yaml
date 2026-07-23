@@ -1,8 +1,10 @@
-# Full cohort: all 30 libraries (slow; needs ~8+ GB free disk for checkpoints).
+# Full cohort: all 30 libraries. Data and results on D:.
 metadata: ../metadata.csv
-raw_dir: ../data/raw
-results_dir: results
-figures_dir: results/figures
+raw_dir: D:/bioinformatics/scrnaseq-mitochondrial-potential/data/raw
+processed_dir: D:/bioinformatics/scrnaseq-mitochondrial-potential/data/processed
+cache_dir: D:/bioinformatics/scrnaseq-mitochondrial-potential/cache
+results_dir: D:/bioinformatics/scrnaseq-mitochondrial-potential/workflow/results
+figures_dir: D:/bioinformatics/scrnaseq-mitochondrial-potential/workflow/results/figures
 
 sample_ids: all
 

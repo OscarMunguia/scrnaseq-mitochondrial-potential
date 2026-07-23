@@ -39,7 +39,17 @@ def main() -> None:
     parser.add_argument("--min-genes", type=int, default=200)
     parser.add_argument("--max-genes", type=int, default=6000)
     parser.add_argument("--max-pct-mt", type=float, default=25.0)
+    parser.add_argument(
+        "--cache-dir",
+        type=Path,
+        default=None,
+        help="Scanpy cache directory (default: scanpy default ./cache)",
+    )
     args = parser.parse_args()
+
+    if args.cache_dir is not None:
+        args.cache_dir.mkdir(parents=True, exist_ok=True)
+        sc.settings.cachedir = str(args.cache_dir)
 
     metadata = pd.read_csv(args.metadata)
     if args.sample_ids.strip().lower() == "all":

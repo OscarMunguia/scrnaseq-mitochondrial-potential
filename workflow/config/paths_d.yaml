@@ -1,0 +1,8 @@
+# Large files on D: (code + metadata stay on C: / OneDrive).
+# Windows path with forward slashes for Snakemake/YAML.
+data_root: D:/bioinformatics/scrnaseq-mitochondrial-potential
+raw_dir: D:/bioinformatics/scrnaseq-mitochondrial-potential/data/raw
+processed_dir: D:/bioinformatics/scrnaseq-mitochondrial-potential/data/processed
+cache_dir: D:/bioinformatics/scrnaseq-mitochondrial-potential/cache
+results_dir: D:/bioinformatics/scrnaseq-mitochondrial-potential/workflow/results
+figures_dir: D:/bioinformatics/scrnaseq-mitochondrial-potential/workflow/results/figures

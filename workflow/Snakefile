@@ -6,6 +6,7 @@ PYTHON = str((Path(workflow.basedir) / ".." / ".venv" / "Scripts" / "python.exe"
 
 RESULTS = config["results_dir"]
 FIGURES = config["figures_dir"]
+CACHE_DIR = config.get("cache_dir", "")
 SAMPLE_IDS = "all" if config["sample_ids"] == "all" else ",".join(config["sample_ids"])
 
 rule all:
@@ -25,6 +26,7 @@ rule load_qc:
         min_genes=config["qc"]["min_genes"],
         max_genes=config["qc"]["max_genes"],
         max_pct_mt=config["qc"]["max_pct_mt"],
+        cache_dir=CACHE_DIR,
     shell:
         """
         "{PYTHON}" scripts/load_qc.py \
@@ -34,6 +36,7 @@ rule load_qc:
             --min-genes {params.min_genes} \
             --max-genes {params.max_genes} \
             --max-pct-mt {params.max_pct_mt} \
+            --cache-dir {params.cache_dir} \
             --output {output.h5ad}
         """
 

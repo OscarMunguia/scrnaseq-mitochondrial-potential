@@ -1,8 +1,10 @@
-# Default: 4-sample kidney subset (fast dev). See config_full.yaml for all 30 libraries.
+# Default: 4-sample kidney subset. Data on D: (see config/paths_d.yaml).
 metadata: ../metadata.csv
-raw_dir: ../data/raw
-results_dir: results
-figures_dir: results/figures
+raw_dir: D:/bioinformatics/scrnaseq-mitochondrial-potential/data/raw
+processed_dir: D:/bioinformatics/scrnaseq-mitochondrial-potential/data/processed
+cache_dir: D:/bioinformatics/scrnaseq-mitochondrial-potential/cache
+results_dir: D:/bioinformatics/scrnaseq-mitochondrial-potential/workflow/results
+figures_dir: D:/bioinformatics/scrnaseq-mitochondrial-potential/workflow/results/figures
 
 sample_ids:
   - 8418-ML-1
@@ -21,7 +23,6 @@ integration:
   leiden_resolution: 0.5
   harmony_key: sample_id
 
-# Stratified TMRE DE (Wilcoxon high vs low)
 de_strata:
   - name: kidney_pre
     cancer_type: Kidney

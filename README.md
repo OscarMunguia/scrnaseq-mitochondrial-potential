@@ -51,8 +51,19 @@ python scripts/run_kidney_pipeline.py
 
 ```bash
 cd workflow
-python -m snakemake -n
-python -m snakemake -j 1 --cores 1
+..\.venv\Scripts\python.exe -m snakemake -n
+..\.venv\Scripts\python.exe -m snakemake -j 1 --cores 1
+```
+
+Full cohort (30 libraries):
+
+```bash
+cd workflow
+..\.venv\Scripts\python.exe -m snakemake -j 1 --cores 1 --configfile config/config_full.yaml
+```
+
+Large data and `.h5ad` checkpoints live on **D:** — see [workflow/README.md](workflow/README.md).
+
 ---
 
 ## Repository layout
@@ -83,6 +94,7 @@ data/processed/             # AnnData checkpoints (gitignored)
 | Kidney 4-sample subset: QC, embedding, TMRE DE | Done (exploratory) |
 | Full 30-sample integration + Harmony batch correction | Done (exploratory) |
 | Stratified TMRE DE (kidney/lung × pre/post) | Done (exploratory) |
+| Snakemake workflow (4-sample + full cohort) | Done |
 
 ---
 

@@ -2,49 +2,64 @@
 
 Reproducible pipeline companion to [`analysis.ipynb`](../analysis.ipynb).
 
+## Data on D: drive
+
+Large files (raw 10x, cache, `.h5ad`, Snakemake outputs) live on **`D:/bioinformatics/scrnaseq-mitochondrial-potential/`** so disk **C:** stays free. Code, notebook, and `metadata.csv` stay in the git repo on OneDrive.
+
+| Path on D: | Contents |
+|------------|----------|
+| `data/raw/` | 10x matrices (90 files) |
+| `data/processed/` | Notebook checkpoints (`.h5ad`) |
+| `cache/` | Scanpy read cache |
+| `workflow/results/` | Snakemake outputs |
+
+Edit paths in `config/config.yaml` or `config/paths_d.yaml` if your D: layout differs.
+
 ## Pipeline
 
 ```text
 load_qc → integrate_harmony → stratified_de (per stratum)
 ```
 
-| Rule | Output |
-|------|--------|
-| `load_qc` | `results/adata_qc.h5ad` |
-| `integrate_harmony` | `results/adata_integrated_harmony.h5ad`, `results/figures/umap_harmony.png` |
-| `stratified_de` | `results/de/{kidney_pre,kidney_post,...}.csv` |
+| Rule | Output (on D:) |
+|------|----------------|
+| `load_qc` | `workflow/results/adata_qc.h5ad` |
+| `integrate_harmony` | `adata_integrated_harmony.h5ad`, `figures/umap_harmony.png` |
+| `stratified_de` | `de/{kidney_pre,kidney_post,lung_pre,lung_post}.csv` |
 
 ## Quick start (kidney 4-sample subset)
 
 ```bash
+python scripts/verify_raw_files.py
 cd workflow
-conda install -c conda-forge -c bioconda snakemake
-snakemake -j 1 --use-conda
-```
-
-Dry run:
-
-```bash
-snakemake -n
+..\.venv\Scripts\python.exe -m snakemake -n
+..\.venv\Scripts\python.exe -m snakemake -j 1 --cores 1
 ```
 
 ## Full cohort (30 libraries)
 
 ```bash
-snakemake -j 1 --use-conda --configfile config/config_full.yaml
+cd workflow
+..\.venv\Scripts\python.exe -m snakemake -j 1 --cores 1 --configfile config/config_full.yaml
 ```
 
-Requires raw files in `../data/raw/` and several GB free disk space.
+Requires raw files on **D:** and ~8+ GB free on D: for checkpoints.
 
 ## Config
 
-- `config/config.yaml` — default kidney subset (`8418-ML-1` … `8418-ML-4`)
+- `config/config.yaml` — kidney subset (4 libraries)
 - `config/config_full.yaml` — all 30 libraries + 4 DE strata
+- `config/paths_d.yaml` — D: path reference
 
-Edit `sample_ids` or `de_strata` to customize.
+## Notebook checkpoints on D:
 
-## Next steps (portfolio)
+After running the notebook, save large `.h5ad` under:
 
-- [ ] Add `workflow/report/` rule (Quarto or markdown summary)
-- [ ] GitHub Actions: `snakemake -n` on push
-- [ ] Split into its own repo and link from main project README
+`D:/bioinformatics/scrnaseq-mitochondrial-potential/data/processed/`
+
+Example load:
+
+```python
+import scanpy as sc
+adata = sc.read_h5ad(r"D:/bioinformatics/scrnaseq-mitochondrial-potential/data/processed/adata_integrated_harmony_lite.h5ad")
+```
